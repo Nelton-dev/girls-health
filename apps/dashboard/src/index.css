@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/* Girls Health — paleta APROVADA (ver docs/design/stitch_girls_health_mobile_dashboard/DIVERGENCIA-PALETA.md)
+   Não substituir pelos tokens Material 3 do DESIGN.md. */
+@theme {
+  --color-canvas: #fff9fc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fff0f6;
+  --color-ink: #30263a;
+  --color-ink-muted: #6b5e78;
+  --color-primary: #f5a6c8;
+  --color-primary-strong: #e27396;
+  --color-secondary: #a78bfa;
+  --color-secondary-strong: #8b5cf6;
+  --color-tertiary: #80d8c3;
+  --color-tertiary-strong: #5eead4;
+  --color-accent: #ffd38a;
+  --color-accent-strong: #fbbf24;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Regra de contraste: superfícies pastel → texto tinta (#30263A).
+   Texto branco só sobre variantes fortes com >= 4.5:1. */
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
