@@ -1,0 +1,307 @@
+import 'dart:math' as math;
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/theme.dart';
+
+/// Cartão "O teu ciclo" com dial radial (Dia 23 de 28).
+/// PREVISÕES SÃO ESTIMATIVAS — ver ADR-008 (não é diagnóstico, não é contracepção).
+class CycleCard extends StatefulWidget {
+  const CycleCard({super.key});
+
+  @override
+  State<CycleCard> createState() => _CycleCardState();
+}
+
+class _CycleCardState extends State<CycleCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const day = 23, total = 28;
+    const phase = 'Fase Lútea';
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: GColors.surface,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: whisperShadow,
+      ),
+      child: Column(
+        children: [
+          // Header
+          Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFFD9E1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.calendar_today_rounded,
+                    size: 14, color: GColors.primaryStrong),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'O teu ciclo',
+                style: TextStyle(
+                  fontFamily: 'PlusJakartaSans',
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: GColors.ink,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: GColors.primaryStrong,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Text(
+                  'Em 5 dias',
+                  style: TextStyle(
+                    fontFamily: 'PlusJakartaSans',
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // Dial radial animado
+          SizedBox(
+            width: 190,
+            height: 190,
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) {
+                final progress = _c.value * (day / total);
+                return CustomPaint(
+                  painter: _CyclePainter(progress),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Ciclo regular',
+                          style: TextStyle(
+                            fontFamily: 'PlusJakartaSans',
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: GColors.inkMuted,
+                          ),
+                        ),
+                        Text(
+                          'Dia $day',
+                          style: const TextStyle(
+                            fontFamily: 'PlusJakartaSans',
+                            fontSize: 34,
+                            fontWeight: FontWeight.w800,
+                            color: GColors.primaryStrong,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const Text(
+                          phase,
+                          style: TextStyle(
+                            fontFamily: 'PlusJakartaSans',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: GColors.secondaryStrong,
+                          ),
+                        ),
+                        Text(
+                          'de $total dias',
+                          style: TextStyle(
+                            fontFamily: 'PlusJakartaSans',
+                            fontSize: 12,
+                            color: GColors.inkMuted.withValues(alpha: 0.9),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // Sub-métricas
+          Row(
+            children: [
+              const Expanded(child: _Metric(label: 'Prob. Gravidez')),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _Metric(
+                  label: 'Duração Média',
+                  icon: Icons.timelapse_rounded,
+                  iconColor: GColors.secondaryStrong,
+                  value: '28 dias',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // Disclaimer obrigatório (ADR-008)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.info_outline_rounded,
+                  size: 15, color: GColors.inkMuted),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'As previsões são estimativas baseadas nos teus registos. '
+                  'Não são diagnóstico nem método contraceptivo.',
+                  style: TextStyle(
+                    fontFamily: 'PlusJakartaSans',
+                    fontSize: 11,
+                    height: 1.4,
+                    color: GColors.inkMuted.withValues(alpha: 0.95),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Metric extends StatelessWidget {
+  const _Metric({
+    required this.label,
+    this.icon,
+    this.iconColor,
+    this.value = 'Baixa',
+  });
+
+  final String label;
+  final IconData? icon;
+  final Color? iconColor;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFBF0FF),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'PlusJakartaSans',
+              fontSize: 11,
+              color: GColors.inkMuted,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              if (icon != null)
+                Icon(icon, size: 13, color: iconColor)
+              else
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: GColors.tertiary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              const SizedBox(width: 6),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontFamily: 'PlusJakartaSans',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: GColors.ink,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CyclePainter extends CustomPainter {
+  const _CyclePainter(this.progress);
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const stroke = 12.0;
+    final center = size.center(Offset.zero);
+    final radius = (size.shortestSide - stroke) / 2;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    // Fundo
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      math.pi * 2,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = stroke
+        ..color = const Color(0xFFF7E9FF),
+    );
+
+    // Progresso (rosa)
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      math.pi * 2 * progress,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = stroke
+        ..shader = const SweepGradient(
+          colors: [GColors.primary, GColors.primaryStrong, GColors.secondary],
+          transform: GradientRotation(-math.pi / 2),
+        ).createShader(rect),
+    );
+
+    // Marcador do dia
+    final angle = -math.pi / 2 + math.pi * 2 * progress;
+    final marker = Offset(
+      center.dx + radius * math.cos(angle),
+      center.dy + radius * math.sin(angle),
+    );
+    canvas.drawCircle(marker, 7, Paint()..color = Colors.white);
+    canvas.drawCircle(marker, 5, Paint()..color = GColors.primaryStrong);
+  }
+
+  @override
+  bool shouldRepaint(_CyclePainter old) => old.progress != progress;
+}
