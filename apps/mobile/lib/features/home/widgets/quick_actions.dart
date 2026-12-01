@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
-import '../../../data/providers.dart';
+import 'record_period_sheet.dart';
 
 class QuickActions extends ConsumerWidget {
   const QuickActions({super.key});
@@ -96,10 +96,10 @@ class QuickActions extends ConsumerWidget {
     );
   }
 
-  /// Regista o primeiro dia da menstruação de hoje (local, ADR-003).
-  void _recordFlow(BuildContext context, WidgetRef ref) {
-    final record = ref.read(recordPeriodProvider);
-    record(DateTime.now());
+  /// Abre o fluxo de registo (data + duração) — local, ADR-003.
+  Future<void> _recordFlow(BuildContext context, WidgetRef ref) async {
+    final saved = await showRecordPeriodSheet(context);
+    if (!saved || !context.mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(

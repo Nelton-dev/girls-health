@@ -18,33 +18,77 @@ final lastPeriodStartProvider = StreamProvider<DateTime?>((ref) {
       rows.isEmpty ? null : rows.map((r) => r.startDate).reduce((a, b) => a.isAfter(b) ? a : b));
 });
 
-/// Durações de ciclos anteriores (para a média).
+/// Durações de ciclos anteriores (para a média móvel).
 final cycleLengthsProvider = FutureProvider<List<int>>((ref) {
   final db = ref.watch(dbProvider);
   return db.previousCycleLengths();
+});
+
+/// Durações do sangramento registadas (para a média do fluxo).
+final periodLengthsProvider = FutureProvider<List<int>>((ref) {
+  final db = ref.watch(dbProvider);
+  return db.recordedBleedingDurations();
 });
 
 /// Estado do ciclo calculado a partir dos registos reais.
 ///
 /// Sem registos → `CyclePhase.unknown` (a UI mostra convite a registar,
 /// nunca inventa previsões — ADR-008).
+///
+/// Prioridade da duração do ciclo: média real dos registos (≥2) →
+/// valor opcional informado pela utilizadora → 28 (padrão comum).
 final cycleStateProvider = Provider<CycleState>((ref) {
   final lastStart = ref.watch(lastPeriodStartProvider).valueOrNull;
   final lengths = ref.watch(cycleLengthsProvider).valueOrNull ?? const [];
+  final bleeds = ref.watch(periodLengthsProvider).valueOrNull ?? const [];
+  final customCycle = ref.watch(cycleLengthSettingProvider).valueOrNull;
+
+  final cycleLength = lengths.length >= 2
+      ? averageCycleLength(lengths)
+      : (customCycle ?? averageCycleLength(lengths));
 
   return computeCycleState(
     today: DateTime.now(),
     lastPeriodStart: lastStart,
-    cycleLength: averageCycleLength(lengths),
+    cycleLength: cycleLength,
+    periodLength: averagePeriodLength(bleeds),
   );
 });
 
-/// Registar primeiro dia de menstruação.
-final recordPeriodProvider = Provider<void Function(DateTime day)>((ref) {
+/// Duração habitual do ciclo informada opcionalmente (null = "não sei").
+final cycleLengthSettingProvider = StreamProvider<int?>((ref) {
   final db = ref.watch(dbProvider);
-  return (DateTime day) {
-    final d = DateTime(day.year, day.month, day.day);
-    db.insertPeriod(PeriodRecordsCompanion.insert(startDate: d));
+  return db
+      .watchSetting('cycle_length')
+      .map((v) => v == null ? null : int.tryParse(v));
+});
+
+/// Define a duração habitual do ciclo (guardada localmente).
+final setCycleLengthProvider = Provider<void Function(int days)>((ref) {
+  final db = ref.watch(dbProvider);
+  return (int days) => db.putSetting('cycle_length', '$days');
+});
+
+/// Avisos de ORIENTAÇÃO derivados dos registos — sinais para encaminhar
+/// a um profissional, nunca diagnósticos (ADR-008).
+final warningFlagsProvider = Provider<List<String>>((ref) {
+  final state = ref.watch(cycleStateProvider);
+  final lengths = ref.watch(cycleLengthsProvider).valueOrNull ?? const [];
+  final bleeds = ref.watch(periodLengthsProvider).valueOrNull ?? const [];
+  final heaviest = bleeds.isEmpty ? null : bleeds.reduce((a, b) => a > b ? a : b);
+  return warningFlags(
+    state: state,
+    recentCycleLengths: lengths,
+    heavyBleedingDays: heaviest,
+  );
+});
+
+/// Registar uma menstruação: primeiro dia + duração do sangramento.
+final recordPeriodProvider =
+    Provider<void Function(DateTime day, int durationDays)>((ref) {
+  final db = ref.watch(dbProvider);
+  return (DateTime day, int durationDays) {
+    db.recordPeriod(startDate: day, durationDays: durationDays);
   };
 });
 

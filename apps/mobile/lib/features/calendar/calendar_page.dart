@@ -112,18 +112,17 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                                 }
                                 final date =
                                     DateTime(_month.year, _month.month, n);
-                                // Menstruação registada + próxima prevista
-                                // (estimada) + janela fértil estimada.
-                                final isPeriod = periodStart != null &&
-                                    ((!date.isBefore(periodStart) &&
-                                            date.isBefore(periodStart.add(
-                                                Duration(days: state.periodLength)))) ||
-                                        (!date.isBefore(
-                                                periodStart.add(Duration(
-                                                    days: state.cycleLength))) &&
-                                            date.isBefore(periodStart.add(Duration(
-                                                days: state.cycleLength +
-                                                    state.periodLength)))));
+                                // Menstruação REGISTADA (sólido) vs próxima
+                                // ESTIMADA (claro) — nunca iguais visualmente.
+                                final isPeriodLogged = periodStart != null &&
+                                    !date.isBefore(periodStart) &&
+                                    date.isBefore(periodStart
+                                        .add(Duration(days: state.periodLength)));
+                                final isPeriodProjected = !isPeriodLogged &&
+                                    state.projectedStarts.any((p) =>
+                                        !date.isBefore(p) &&
+                                        date.isBefore(p.add(Duration(
+                                            days: state.periodLength))));
                                 final isFertile = fertileStart != null &&
                                     fertileEnd != null &&
                                     !date.isBefore(fertileStart) &&
@@ -133,8 +132,10 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                                     date.day == now.day;
 
                                 Color? bg;
-                                if (isPeriod) {
+                                if (isPeriodLogged) {
                                   bg = GColors.primary;
+                                } else if (isPeriodProjected) {
+                                  bg = GColors.primary.withValues(alpha: 0.35);
                                 } else if (isFertile) {
                                   bg = GColors.secondary.withValues(alpha: 0.35);
                                 }
@@ -157,10 +158,10 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                                     style: TextStyle(
                                       fontFamily: 'PlusJakartaSans',
                                       fontSize: 13,
-                                      fontWeight: isToday || isPeriod
+                                      fontWeight: isToday || isPeriodLogged
                                           ? FontWeight.w700
                                           : FontWeight.w500,
-                                      color: isPeriod
+                                      color: isPeriodLogged
                                           ? Colors.white
                                           : GColors.ink,
                                     ),
@@ -184,12 +185,23 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
-                      children: [
-                        _Legend(color: GColors.primary, label: 'Menstruação (prevista)'),
-                        SizedBox(width: 12),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 6,
+                      children: const [
                         _Legend(
-                            color: GColors.secondary, label: 'Janela fértil estimada'),
+                            color: GColors.primary,
+                            label: 'Menstruação registada'),
+                        _Legend(
+                            color: Color(0xFFF9CFDD),
+                            label: 'Prevista (estimada)'),
+                        _Legend(
+                            color: GColors.secondary,
+                            label: 'Janela fértil estimada'),
+                        _Legend(
+                            color: GColors.surface,
+                            label: 'Hoje',
+                            outlined: true),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -216,10 +228,15 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
 }
 
 class _Legend extends StatelessWidget {
-  const _Legend({required this.color, required this.label});
+  const _Legend({
+    required this.color,
+    required this.label,
+    this.outlined = false,
+  });
 
   final Color color;
   final String label;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
@@ -229,7 +246,13 @@ class _Legend extends StatelessWidget {
         Container(
           width: 12,
           height: 12,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: outlined
+                ? Border.all(color: GColors.primaryStrong, width: 2)
+                : null,
+          ),
         ),
         const SizedBox(width: 6),
         Text(

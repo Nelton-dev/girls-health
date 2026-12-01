@@ -53,6 +53,30 @@ void main() {
       await db.deletePeriod(id);
       expect(await db.allPeriods(), isEmpty);
     });
+
+    test('recordPeriod guarda duração (fim = início + dur − 1)', () async {
+      await db.recordPeriod(startDate: DateTime(2026, 12, 1), durationDays: 4);
+      final rows = await db.allPeriods();
+      expect(rows.single.startDate, DateTime(2026, 12, 1));
+      expect(rows.single.endDate, DateTime(2026, 12, 4));
+      expect(await db.recordedBleedingDurations(), [4]);
+    });
+
+    test('recordPeriod duplicado do mesmo dia substitui', () async {
+      await db.recordPeriod(startDate: DateTime(2026, 12, 1), durationDays: 3);
+      await db.recordPeriod(startDate: DateTime(2026, 12, 1), durationDays: 6);
+      final rows = await db.allPeriods();
+      expect(rows.length, 1);
+      expect(await db.recordedBleedingDurations(), [6]);
+    });
+
+    test('definições chave-valor (ciclo opcional)', () async {
+      expect(await db.watchSetting('cycle_length').first, isNull);
+      await db.putSetting('cycle_length', '32');
+      expect(await db.watchSetting('cycle_length').first, '32');
+      await db.putSetting('cycle_length', '30'); // substitui
+      expect(await db.watchSetting('cycle_length').first, '30');
+    });
   });
 
   group('DailyMoods', () {

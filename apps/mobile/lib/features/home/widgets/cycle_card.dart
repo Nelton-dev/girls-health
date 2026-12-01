@@ -32,6 +32,8 @@ class _CycleCardState extends ConsumerState<CycleCard>
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(cycleStateProvider);
+    final flags = ref.watch(warningFlagsProvider);
+    final irregular = flags.any((f) => f.contains('irregulares'));
     final day = state.dayOfCycle ?? 0;
     final total = state.cycleLength;
 
@@ -76,9 +78,12 @@ class _CycleCardState extends ConsumerState<CycleCard>
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
-                  state.hasData && state.daysUntilNextPeriod != null
-                      ? 'Em ${state.daysUntilNextPeriod} dias'
-                      : 'Sem registos',
+                  !state.hasData
+                      ? 'Sem registos'
+                      // Atraso nunca é escondido (ADR-008) — sinalizado.
+                      : state.isOverdue
+                          ? 'Prevista há ${state.daysLate} dias'
+                          : 'Em ${state.daysUntilNextPeriod} dias',
                   style: const TextStyle(
                     fontFamily: 'PlusJakartaSans',
                     fontSize: 11,
@@ -107,7 +112,11 @@ class _CycleCardState extends ConsumerState<CycleCard>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          state.hasData ? 'Ciclo regular' : 'Ainda sem registos',
+                          !state.hasData
+                              ? 'Ainda sem registos'
+                              : irregular
+                                  ? 'Ciclo com variação'
+                                  : 'Ciclo regular',
                           style: const TextStyle(
                             fontFamily: 'PlusJakartaSans',
                             fontSize: 11,
@@ -177,6 +186,13 @@ class _CycleCardState extends ConsumerState<CycleCard>
           ),
           const SizedBox(height: 12),
 
+          // Avisos de orientação (sinais → profissional, nunca
+          // diagnóstico — ADR-008).
+          if (flags.isNotEmpty) ...[
+            _WarningsBanner(flags: flags),
+            const SizedBox(height: 12),
+          ],
+
           // Disclaimer obrigatório (ADR-008)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,6 +214,65 @@ class _CycleCardState extends ConsumerState<CycleCard>
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Banda âmbar com o(s) aviso(s) de orientação dos registos.
+class _WarningsBanner extends StatelessWidget {
+  const _WarningsBanner({required this.flags});
+
+  final List<String> flags;
+
+  @override
+  Widget build(BuildContext context) {
+    final first = flags.first;
+    final extra = flags.length - 1;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: GColors.actionAmber,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: GColors.accentStrong.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.health_and_safety_outlined,
+                  size: 16, color: Color(0xFFB45309)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  first,
+                  style: const TextStyle(
+                    fontFamily: 'PlusJakartaSans',
+                    fontSize: 12,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: GColors.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (extra > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 4, left: 24),
+              child: Text(
+                '+$extra aviso(s) — falha com um profissional de saúde.',
+                style: TextStyle(
+                  fontFamily: 'PlusJakartaSans',
+                  fontSize: 11,
+                  color: GColors.inkMuted.withValues(alpha: 0.95),
+                ),
+              ),
+            ),
         ],
       ),
     );

@@ -37,7 +37,19 @@ class DailyMoods extends Table {
       integer().withDefault(const Constant(0))();
 }
 
-@DriftDatabase(tables: [PeriodRecords, DailyMoods])
+/// Definições simples chave-valor (ex.: duração habitual do ciclo que a
+/// utilizadora informou opcionalmente). Só locais.
+@DataClassName('AppSetting')
+class AppSettings extends Table {
+  TextColumn get settingKey => text()();
+
+  TextColumn get settingValue => text()();
+
+  @override
+  Set<Column> get primaryKey => {settingKey};
+}
+
+@DriftDatabase(tables: [PeriodRecords, DailyMoods, AppSettings])
 class GirlsHealthDb extends _$GirlsHealthDb {
   GirlsHealthDb() : super(driftDatabase(name: 'girls_health'));
 
@@ -68,8 +80,36 @@ class GirlsHealthDb extends _$GirlsHealthDb {
   Future<int> insertPeriod(PeriodRecordsCompanion entry) =>
       into(periodRecords).insert(entry);
 
+  /// Regista uma menstruação: primeiro dia + duração do sangramento
+  /// (fim = início + dur − 1). É o fluxo principal da app.
+  /// Registo duplicado do mesmo dia é substituído.
+  Future<int> recordPeriod({
+    required DateTime startDate,
+    int durationDays = 5,
+  }) async {
+    final s = DateTime(startDate.year, startDate.month, startDate.day);
+    await (delete(periodRecords)..where((t) => t.startDate.equals(s))).go();
+    final dur = durationDays.clamp(1, 14);
+    final end = s.add(Duration(days: dur - 1));
+    return insertPeriod(PeriodRecordsCompanion.insert(
+      startDate: s,
+      endDate: Value(end),
+    ));
+  }
+
   Future<void> deletePeriod(int id) =>
       (delete(periodRecords)..where((t) => t.id.equals(id))).go();
+
+  /// Durações do sangramento registadas (para a média de duração).
+  Future<List<int>> recordedBleedingDurations() async {
+    final rows = await (select(periodRecords)
+          ..where((t) => t.endDate.isNotNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
+        .get();
+    return [
+      for (final r in rows) r.endDate!.difference(r.startDate).inDays + 1,
+    ];
+  }
 
   /// Média das durações entre menstruações consecutivas (para
   /// [averageCycleLength] da lógica). <2 registos → vazia.
@@ -102,4 +142,18 @@ class GirlsHealthDb extends _$GirlsHealthDb {
       glassesOfWater: Value(glasses.clamp(0, 20)),
     ));
   }
+
+  // ----- Definições (chave-valor) -----
+
+  /// Escreve/substitui uma definição.
+  Future<void> putSetting(String key, String value) async {
+    await (delete(appSettings)..where((t) => t.settingKey.equals(key))).go();
+    await into(appSettings).insert(
+        AppSettingsCompanion.insert(settingKey: key, settingValue: value));
+  }
+
+  Stream<String?> watchSetting(String key) =>
+      (select(appSettings)..where((t) => t.settingKey.equals(key)))
+          .watchSingleOrNull()
+          .map((row) => row?.settingValue);
 }

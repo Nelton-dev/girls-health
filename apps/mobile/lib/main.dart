@@ -7,7 +7,7 @@ import 'app/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Datas em pt_BR (calendário, meses) — necessário antes do primeiro DateFormat.
+  // Datas em pt_BR (calendário, meses, DatePicker) — antes do 1º DateFormat.
   await initializeDateFormatting('pt_BR');
   runApp(const ProviderScope(child: GirlsHealthApp()));
 }
@@ -23,6 +23,11 @@ class GirlsHealthApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       routerConfig: router,
+      // pt_BR para o DatePicker/seletores (delegates da própria
+      // material_ui — não confundir com flutter_localizations).
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR'), Locale('en', 'US')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
     );
   }
 }
