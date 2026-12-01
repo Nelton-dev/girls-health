@@ -1,17 +1,19 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
+import '../../data/providers.dart';
 import '../../shell/app_shell.dart';
 
-class CalendarPage extends StatefulWidget {
+class CalendarPage extends ConsumerStatefulWidget {
   const CalendarPage({super.key});
 
   @override
-  State<CalendarPage> createState() => _CalendarPageState();
+  ConsumerState<CalendarPage> createState() => _CalendarPageState();
 }
 
-class _CalendarPageState extends State<CalendarPage> {
+class _CalendarPageState extends ConsumerState<CalendarPage> {
   late DateTime _month;
 
   @override
@@ -27,15 +29,12 @@ class _CalendarPageState extends State<CalendarPage> {
     final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
     final leading = (first.weekday - 1) % 7; // Seg=0 ... Dom=6
 
-    // Demo (consistente com o ecrã Início: dia 23 de 28 → próxima
-    // menstruação prevista em 5 dias). Mostra as fases do PRÓXIMO ciclo,
-    // para que o mês atual tenha dias destacados. Normalizado à meia-noite
-    // para o destaque cair exatamente no dia previsto.
-    final today = DateTime(now.year, now.month, now.day);
-    final lastPeriodStart = today.subtract(const Duration(days: 23));
-    final periodStart = lastPeriodStart.add(const Duration(days: 28));
-    final fertileStart = periodStart.add(const Duration(days: 9));
-    final fertileEnd = periodStart.add(const Duration(days: 14));
+    // Dados REAIS dos registos locais — sem registos não há destaques
+    // (nunca inventa previsões, ADR-008).
+    final state = ref.watch(cycleStateProvider);
+    final periodStart = state.lastPeriodStart;
+    final fertileStart = state.fertileStart;
+    final fertileEnd = state.fertileEnd;
 
     return Column(
       children: [
@@ -113,12 +112,21 @@ class _CalendarPageState extends State<CalendarPage> {
                                 }
                                 final date =
                                     DateTime(_month.year, _month.month, n);
-                                final isPeriod = !date
-                                    .isBefore(periodStart) &&
-                                    date.isBefore(
-                                        periodStart.add(const Duration(days: 5)));
-                                final isFertile = !date
-                                    .isBefore(fertileStart) &&
+                                // Menstruação registada + próxima prevista
+                                // (estimada) + janela fértil estimada.
+                                final isPeriod = periodStart != null &&
+                                    ((!date.isBefore(periodStart) &&
+                                            date.isBefore(periodStart.add(
+                                                Duration(days: state.periodLength)))) ||
+                                        (!date.isBefore(
+                                                periodStart.add(Duration(
+                                                    days: state.cycleLength))) &&
+                                            date.isBefore(periodStart.add(Duration(
+                                                days: state.cycleLength +
+                                                    state.periodLength)))));
+                                final isFertile = fertileStart != null &&
+                                    fertileEnd != null &&
+                                    !date.isBefore(fertileStart) &&
                                     !date.isAfter(fertileEnd);
                                 final isToday = date.year == now.year &&
                                     date.month == now.month &&

@@ -1,18 +1,22 @@
 import 'dart:math' as math;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../cycle/cycle_logic.dart';
+import '../../../data/providers.dart';
 
-/// Cartão "O teu ciclo" com dial radial (Dia 23 de 28).
+/// Cartão "O teu ciclo" com dial radial — dados REAIS dos registos locais.
+/// Sem registos → convite a registar (nunca inventa previsões).
 /// PREVISÕES SÃO ESTIMATIVAS — ver ADR-008 (não é diagnóstico, não é contracepção).
-class CycleCard extends StatefulWidget {
+class CycleCard extends ConsumerStatefulWidget {
   const CycleCard({super.key});
 
   @override
-  State<CycleCard> createState() => _CycleCardState();
+  ConsumerState<CycleCard> createState() => _CycleCardState();
 }
 
-class _CycleCardState extends State<CycleCard>
+class _CycleCardState extends ConsumerState<CycleCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
@@ -27,8 +31,9 @@ class _CycleCardState extends State<CycleCard>
 
   @override
   Widget build(BuildContext context) {
-    const day = 23, total = 28;
-    const phase = 'Fase Lútea';
+    final state = ref.watch(cycleStateProvider);
+    final day = state.dayOfCycle ?? 0;
+    final total = state.cycleLength;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -70,9 +75,11 @@ class _CycleCardState extends State<CycleCard>
                   color: GColors.primaryStrong,
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: const Text(
-                  'Em 5 dias',
-                  style: TextStyle(
+                child: Text(
+                  state.hasData && state.daysUntilNextPeriod != null
+                      ? 'Em ${state.daysUntilNextPeriod} dias'
+                      : 'Sem registos',
+                  style: const TextStyle(
                     fontFamily: 'PlusJakartaSans',
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -91,16 +98,17 @@ class _CycleCardState extends State<CycleCard>
             child: AnimatedBuilder(
               animation: _c,
               builder: (context, _) {
-                final progress = _c.value * (day / total);
+                final progress =
+                    state.hasData ? _c.value * (day / total) : 0.0;
                 return CustomPaint(
                   painter: _CyclePainter(progress),
                   child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text(
-                          'Ciclo regular',
-                          style: TextStyle(
+                        Text(
+                          state.hasData ? 'Ciclo regular' : 'Ainda sem registos',
+                          style: const TextStyle(
                             fontFamily: 'PlusJakartaSans',
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
@@ -108,7 +116,7 @@ class _CycleCardState extends State<CycleCard>
                           ),
                         ),
                         Text(
-                          'Dia $day',
+                          state.hasData ? 'Dia $day' : '—',
                           style: const TextStyle(
                             fontFamily: 'PlusJakartaSans',
                             fontSize: 34,
@@ -117,9 +125,9 @@ class _CycleCardState extends State<CycleCard>
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const Text(
-                          phase,
-                          style: TextStyle(
+                        Text(
+                          state.hasData ? phaseLabel(state.phase) : 'Regista a menstruação',
+                          style: const TextStyle(
                             fontFamily: 'PlusJakartaSans',
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -127,7 +135,7 @@ class _CycleCardState extends State<CycleCard>
                           ),
                         ),
                         Text(
-                          'de $total dias',
+                          state.hasData ? 'de $total dias' : 'para começar',
                           style: TextStyle(
                             fontFamily: 'PlusJakartaSans',
                             fontSize: 12,
@@ -146,14 +154,23 @@ class _CycleCardState extends State<CycleCard>
           // Sub-métricas
           Row(
             children: [
-              const Expanded(child: _Metric(label: 'Prob. Gravidez')),
+              Expanded(
+                child: _Metric(
+                  label: 'Janela Fértil (estimada)',
+                  icon: Icons.water_drop_rounded,
+                  iconColor: GColors.secondaryStrong,
+                  value: state.hasData && state.fertileStart != null
+                      ? '${state.fertileStart!.day}–${state.fertileEnd!.day}/${state.fertileEnd!.month}'
+                      : '—',
+                ),
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: _Metric(
                   label: 'Duração Média',
                   icon: Icons.timelapse_rounded,
                   iconColor: GColors.secondaryStrong,
-                  value: '28 dias',
+                  value: '$total dias',
                 ),
               ),
             ],

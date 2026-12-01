@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
+import '../../cycle/cycle_logic.dart';
+import '../../data/providers.dart';
 import '../../shell/app_shell.dart';
 import 'widgets/cycle_card.dart';
 import 'widgets/quick_actions.dart';
@@ -10,15 +12,30 @@ import 'widgets/hydration_card.dart';
 import 'widgets/tip_card.dart';
 import 'widgets/article_list.dart';
 
-/// Estado demo do ecrã Início (substituir por providers de domínio na Fase 2).
+/// Estado de UI do ecrã Início (humor/hidratação rápidos).
+/// Ciclo/datas vêm de `data/providers.dart` (SQLite local).
 final moodProvider = StateProvider<String?>((ref) => 'Radiante');
 final glassesProvider = StateProvider<int>((ref) => 5);
+
+/// `true` quando o estado de humor/hidratação de hoje já foi restaurado
+/// da BD (evita que o stream reescreva escolhas do utilizador).
+final moodRestoredProvider = StateProvider<bool>((ref) => false);
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Restaura humor/hidratação de hoje a partir da BD local (apenas 1x).
+    ref.listen(todayMoodProvider, (prev, next) {
+      final mood = next.valueOrNull;
+      if (mood == null || ref.read(moodRestoredProvider)) return;
+      ref.read(moodRestoredProvider.notifier).state = true;
+      const labels = ['Com cólicas', 'Cansada', 'Sensível', 'Tranquila', 'Radiante'];
+      ref.read(moodProvider.notifier).state = labels[mood.score];
+      ref.read(glassesProvider.notifier).state = mood.glassesOfWater;
+    });
+
     return Column(
       children: [
         const HomeHeader(title: 'Início'),
@@ -51,9 +68,12 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-class _Greeting extends StatelessWidget {
+class _Greeting extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(cycleStateProvider);
+    final phaseText =
+        state.hasData ? phaseLabel(state.phase) : 'A tua saúde em dia';
     return Row(
       children: [
         Expanded(
@@ -93,14 +113,14 @@ class _Greeting extends StatelessWidget {
             color: const Color(0xFFFFD9E1),
             borderRadius: BorderRadius.circular(999),
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _PulsingDot(),
-              SizedBox(width: 6),
+              const _PulsingDot(),
+              const SizedBox(width: 6),
               Text(
-                'Fase Lútea',
-                style: TextStyle(
+                phaseText,
+                style: const TextStyle(
                   fontFamily: 'PlusJakartaSans',
                   fontSize: 11,
                   fontWeight: FontWeight.w600,

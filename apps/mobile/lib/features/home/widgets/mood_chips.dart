@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
+import '../../../data/providers.dart';
 import '../home_page.dart';
 
 class MoodChips extends ConsumerWidget {
@@ -14,6 +15,16 @@ class MoodChips extends ConsumerWidget {
     ('😴', 'Cansada'),
     ('😣', 'Com cólicas'),
   ];
+
+  /// Mapeia rótulo → pontuação 0-4 (guardada na BD local).
+  static int scoreOf(String? label) => switch (label) {
+        'Radiante' => 4,
+        'Tranquila' => 3,
+        'Sensível' => 2,
+        'Cansada' => 1,
+        'Com cólicas' => 0,
+        _ => 2,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,9 +67,17 @@ class MoodChips extends ConsumerWidget {
               final (emoji, label) = _moods[i];
               final isSelected = selected == label;
               return GestureDetector(
-                onTap: () =>
-                    ref.read(moodProvider.notifier).state =
-                        isSelected ? null : label,
+                onTap: () {
+                  final next = isSelected ? null : label;
+                  ref.read(moodProvider.notifier).state = next;
+                  // O utilizador passa a deter o estado local — não restaurar.
+                  ref.read(moodRestoredProvider.notifier).state = true;
+                  // Persiste na BD local (humor + hidratação do dia).
+                  ref.read(saveMoodProvider)(
+                    MoodChips.scoreOf(next),
+                    ref.read(glassesProvider),
+                  );
+                },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   padding:

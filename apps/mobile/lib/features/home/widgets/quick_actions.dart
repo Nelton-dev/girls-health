@@ -1,12 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
+import '../../../data/providers.dart';
 
-class QuickActions extends StatelessWidget {
+class QuickActions extends ConsumerWidget {
   const QuickActions({super.key});
 
   static const _actions = [
     (
+      key: 'record',
       title: 'Registar fluxo',
       subtitle: 'Primeiro dia',
       icon: Icons.water_drop_rounded,
@@ -14,6 +17,7 @@ class QuickActions extends StatelessWidget {
       fg: GColors.primaryStrong,
     ),
     (
+      key: 'symptoms',
       title: 'Sintomas',
       subtitle: 'Cólicas & energia',
       icon: Icons.favorite_outline_rounded,
@@ -21,6 +25,7 @@ class QuickActions extends StatelessWidget {
       fg: GColors.secondaryStrong,
     ),
     (
+      key: 'calendar',
       title: 'Meu calendário',
       subtitle: 'Ver fases',
       icon: Icons.event_note_rounded,
@@ -28,6 +33,7 @@ class QuickActions extends StatelessWidget {
       fg: GColors.tertiaryStrong,
     ),
     (
+      key: 'diary',
       title: 'Diário íntimo',
       subtitle: 'Notas do dia',
       icon: Icons.auto_stories_rounded,
@@ -37,7 +43,7 @@ class QuickActions extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -80,11 +86,33 @@ class QuickActions extends StatelessWidget {
                 icon: a.icon,
                 bg: a.bg,
                 fg: a.fg,
+                onTap: a.key == 'record'
+                    ? () => _recordFlow(context, ref)
+                    : null,
               ),
           ],
         ),
       ],
     );
+  }
+
+  /// Regista o primeiro dia da menstruação de hoje (local, ADR-003).
+  void _recordFlow(BuildContext context, WidgetRef ref) {
+    final record = ref.read(recordPeriodProvider);
+    record(DateTime.now());
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Registado! As previsões são estimativas — vê o calendário.',
+            style: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 13),
+          ),
+          backgroundColor: GColors.secondaryStrong,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      );
   }
 }
 
@@ -95,6 +123,7 @@ class _ActionCard extends StatelessWidget {
     required this.icon,
     required this.bg,
     required this.fg,
+    this.onTap,
   });
 
   final String title;
@@ -102,6 +131,7 @@ class _ActionCard extends StatelessWidget {
   final IconData icon;
   final Color bg;
   final Color fg;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +140,7 @@ class _ActionCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
-        onTap: () {},
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

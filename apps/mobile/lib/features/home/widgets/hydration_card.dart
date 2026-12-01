@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
+import '../../../data/providers.dart';
 import '../home_page.dart';
+import 'mood_chips.dart';
 
 class HydrationCard extends ConsumerWidget {
   const HydrationCard({super.key});
@@ -64,7 +66,17 @@ class HydrationCard extends ConsumerWidget {
               FilledButton(
                 onPressed: done
                     ? null
-                    : () => ref.read(glassesProvider.notifier).state++,
+                    : () {
+                        final next = ref.read(glassesProvider) + 1;
+                        ref.read(glassesProvider.notifier).state = next;
+                        // O utilizador passa a deter o estado local.
+                        ref.read(moodRestoredProvider.notifier).state = true;
+                        // Persiste na BD local.
+                        ref.read(saveMoodProvider)(
+                          MoodChips.scoreOf(ref.read(moodProvider)),
+                          next,
+                        );
+                      },
                 style: FilledButton.styleFrom(
                   backgroundColor:
                       done ? GColors.tertiary : GColors.tertiaryStrong,
