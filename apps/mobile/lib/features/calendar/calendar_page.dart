@@ -25,10 +25,15 @@ class _CalendarPageState extends State<CalendarPage> {
     final now = DateTime.now();
     final first = DateTime(_month.year, _month.month, 1);
     final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
-    final leading = first.weekday % 7; // Seg=0
+    final leading = (first.weekday - 1) % 7; // Seg=0 ... Dom=6
 
-    // Demo: dia 23 do ciclo → menstruação prevista em 5 dias
-    final periodStart = now.subtract(const Duration(days: 23));
+    // Demo (consistente com o ecrã Início: dia 23 de 28 → próxima
+    // menstruação prevista em 5 dias). Mostra as fases do PRÓXIMO ciclo,
+    // para que o mês atual tenha dias destacados. Normalizado à meia-noite
+    // para o destaque cair exatamente no dia previsto.
+    final today = DateTime(now.year, now.month, now.day);
+    final lastPeriodStart = today.subtract(const Duration(days: 23));
+    final periodStart = lastPeriodStart.add(const Duration(days: 28));
     final fertileStart = periodStart.add(const Duration(days: 9));
     final fertileEnd = periodStart.add(const Duration(days: 14));
 
