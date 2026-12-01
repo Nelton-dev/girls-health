@@ -44,9 +44,21 @@ cd apps/dashboard && npm run build
 ```bash
 source scripts/flutter-env.sh
 cd apps/mobile
-flutter build apk --debug     # saída: build/app/outputs/flutter-apk/app-debug.apk
-flutter build apk --release   # assinatura p/ distribuição (Dia 4)
+flutter build apk --debug              # desenvolvimento (pesado, ~185 MB)
+flutter build apk --release --split-per-abi   # entrega/demo (~19 MB por ABI)
 ```
+
+Saída: `build/app/outputs/flutter-apk/app-<abi>-release.apk`
+(arm64-v8a é o do Samsung A16).
+
+## Troubleshooting
+
+- **`flutter test` falha com `Failed to load dynamic library 'libsqlite3.so'`**
+  → o host só tem `libsqlite3.so.0`; criar o symlink (uma vez):
+  `ln -sf /lib/x86_64-linux-gnu/libsqlite3.so.0 ~/.local/lib/libsqlite3.so`
+  (o `scripts/flutter-env.sh` já exporta `LD_LIBRARY_PATH` para esse diretório).
+- **ADB não deteta o telemóvel** → `adb kill-server && adb start-server`;
+  confirmar depuração USB autorizada no telemóvel.
 
 ## Estrutura do repositório
 
