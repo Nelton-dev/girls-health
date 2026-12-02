@@ -69,6 +69,8 @@
 
 **Append-only.** Texto livre é dado sensível — nunca sai do escopo PRIVADO.
 
+> **Demo offline (ADR-009):** no app Flutter actual, o diário vive numa única tabela drift local `daily_moods` (humor, hidratação, fluxo, sintomas, sinais de alerta, notas), com um registo por dia. É o embrião de `diary_entries` + `symptom_logs` + `hydration_logs`; o mapeamento é feito quando o sync entrar (fase 2/3).
+
 ### `symptom_logs`
 | Campo | Tipo | Notas |
 |---|---|---|

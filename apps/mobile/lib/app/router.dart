@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/calendar/calendar_page.dart';
+import '../features/diary/diary_page.dart';
 import '../features/home/home_page.dart';
 import '../features/learn/article_detail_page.dart';
 import '../features/learn/learn_page.dart';
@@ -30,6 +31,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/calendario',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: CalendarPage()),
+          ),
+          GoRoute(
+            path: '/diario',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: DiaryPage()),
           ),
           GoRoute(
             path: '/aprender',

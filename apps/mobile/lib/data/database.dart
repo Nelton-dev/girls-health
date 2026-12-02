@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import 'package:drift_flutter/drift_flutter.dart';
@@ -23,7 +25,11 @@ class PeriodRecords extends Table {
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-/// Registo diário de humor (0-4) — dado agregável, nunca exposto avulso.
+/// Registo diário local: humor, hidratação, fluxo, sintomas e notas.
+///
+/// Os sintomas e sinais de alerta são guardados como listas JSON de ids
+/// (catálogo em `diary/diary_logic.dart`). Nunca saem do telemóvel nesta
+/// fase (ADR-003/004); a escola nunca vê registos individuais (ADR-006).
 @DataClassName('DailyMood')
 class DailyMoods extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -35,6 +41,22 @@ class DailyMoods extends Table {
 
   IntColumn get glassesOfWater =>
       integer().withDefault(const Constant(0))();
+
+  /// Fluxo menstrual: 0 sem fluxo, 1 manchas, 2 ligeiro, 3 médio, 4 forte.
+  IntColumn get flow => integer().withDefault(const Constant(0))();
+
+  /// Ids do catálogo de sintomas, ex.: `["cramps","fatigue"]`.
+  TextColumn get symptomsJson => text().withDefault(const Constant('[]'))();
+
+  /// Ids do catálogo de sinais de alerta (orientação, nunca diagnóstico).
+  TextColumn get alertSignsJson =>
+      text().withDefault(const Constant('[]'))();
+
+  /// Notas livres da utilizadora (opcionais).
+  TextColumn get notes => text().nullable()();
+
+  /// Última actualização do registo (audit local).
+  DateTimeColumn get updatedAt => dateTime().nullable()();
 }
 
 /// Definições simples chave-valor (ex.: duração habitual do ciclo que a
@@ -56,7 +78,23 @@ class GirlsHealthDb extends _$GirlsHealthDb {
   GirlsHealthDb.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) async => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          // v2: o registo diário ganhou fluxo, sintomas, sinais de alerta,
+          // notas e timestamp de actualização.
+          if (from < 2) {
+            await m.addColumn(dailyMoods, dailyMoods.flow);
+            await m.addColumn(dailyMoods, dailyMoods.symptomsJson);
+            await m.addColumn(dailyMoods, dailyMoods.alertSignsJson);
+            await m.addColumn(dailyMoods, dailyMoods.notes);
+            await m.addColumn(dailyMoods, dailyMoods.updatedAt);
+          }
+        },
+      );
 
   // ----- Registos de menstruação -----
 
@@ -124,24 +162,86 @@ class GirlsHealthDb extends _$GirlsHealthDb {
     ];
   }
 
-  // ----- Humor/hidratação diários -----
+  // ----- Registo diário (humor, hidratação, fluxo, sintomas) -----
+
+  /// Normaliza o dia à meia-noite (chave única de facto).
+  DateTime _dayKey(DateTime day) => DateTime(day.year, day.month, day.day);
 
   Stream<DailyMood?> watchMoodFor(DateTime day) {
-    final d = DateTime(day.year, day.month, day.day);
-    return (select(dailyMoods)..where((t) => t.day.equals(d))).watchSingleOrNull();
+    final d = _dayKey(day);
+    return (select(dailyMoods)..where((t) => t.day.equals(d)))
+        .watchSingleOrNull();
   }
 
-  /// Guarda o humor do dia (substitui registo do mesmo dia — upsert manual).
+  /// Alias semântico usado pelo diário.
+  Stream<DailyMood?> watchDailyLog(DateTime day) => watchMoodFor(day);
+
+  /// Registo do próprio dia, sem criar linha se não existir.
+  Future<DailyMood?> dailyLogFor(DateTime day) {
+    final d = _dayKey(day);
+    return (select(dailyMoods)..where((t) => t.day.equals(d))).getSingleOrNull();
+  }
+
+  /// Guarda o humor/hidratação do dia preservando os restantes campos do
+  /// registo diário (fluxo, sintomas, notas) — o mini-card do Início não
+  /// deve apagar o diário.
   Future<void> upsertMood(
       {required DateTime day, required int score, int glasses = 0}) async {
-    final d = DateTime(day.year, day.month, day.day);
+    final d = _dayKey(day);
+    final existing = await dailyLogFor(d);
     await (delete(dailyMoods)..where((t) => t.day.equals(d))).go();
     await into(dailyMoods).insert(DailyMoodsCompanion.insert(
       day: d,
       score: score.clamp(0, 4),
       glassesOfWater: Value(glasses.clamp(0, 20)),
+      flow: Value(existing?.flow ?? 0),
+      symptomsJson: Value(existing?.symptomsJson ?? '[]'),
+      alertSignsJson: Value(existing?.alertSignsJson ?? '[]'),
+      notes: Value(existing?.notes),
+      updatedAt: Value(DateTime.now()),
     ));
   }
+
+  /// Guarda o registo diário completo (substitui o dia).
+  Future<void> upsertDailyLog({
+    required DateTime day,
+    required int moodScore,
+    required int flow,
+    required Iterable<String> symptomIds,
+    required Iterable<String> alertSignIds,
+    int glasses = 0,
+    String? notes,
+  }) async {
+    final d = _dayKey(day);
+    final cleanNotes = notes?.trim();
+    await (delete(dailyMoods)..where((t) => t.day.equals(d))).go();
+    await into(dailyMoods).insert(DailyMoodsCompanion.insert(
+      day: d,
+      score: moodScore.clamp(0, 4),
+      glassesOfWater: Value(glasses.clamp(0, 20)),
+      flow: Value(flow.clamp(0, 4)),
+      symptomsJson: Value(jsonEncode(symptomIds.toSet().toList())),
+      alertSignsJson: Value(jsonEncode(alertSignIds.toSet().toList())),
+      notes: Value(cleanNotes == null || cleanNotes.isEmpty ? null : cleanNotes),
+      updatedAt: Value(DateTime.now()),
+    ));
+  }
+
+  /// Registos diários mais recentes (histórico do diário).
+  Stream<List<DailyMood>> watchRecentDailyLogs({int limit = 30}) =>
+      (select(dailyMoods)
+            ..orderBy([(t) => OrderingTerm.desc(t.day)])
+            ..limit(limit))
+          .watch();
+
+  Future<List<DailyMood>> recentDailyLogs({int limit = 30}) =>
+      (select(dailyMoods)
+            ..orderBy([(t) => OrderingTerm.desc(t.day)])
+            ..limit(limit))
+          .get();
+
+  Future<void> deleteDailyLog(DateTime day) =>
+      (delete(dailyMoods)..where((t) => t.day.equals(_dayKey(day)))).go();
 
   // ----- Definições (chave-valor) -----
 

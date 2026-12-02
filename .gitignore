@@ -41,6 +41,7 @@ key.properties
 *.keystore
 # Flutter regenera o debug.keystore automaticamente se não existir
 .gradle/
+.kotlin/
 .cxx/
 
 # Editor directories and files

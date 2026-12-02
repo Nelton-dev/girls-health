@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../cycle/cycle_logic.dart';
+import '../diary/diary_logic.dart';
 import 'database.dart';
 
 /// Instância única da base de dados local.
@@ -103,5 +104,55 @@ final saveMoodProvider = Provider<void Function(int score, int glasses)>((ref) {
   final db = ref.watch(dbProvider);
   return (int score, int glasses) {
     db.upsertMood(day: DateTime.now(), score: score, glasses: glasses);
+  };
+});
+
+// ----- Diário / sintomas (local, ADR-003/008) -----
+
+/// Registo diário de um dia (stream — reage a gravações).
+final dailyLogProvider =
+    StreamProvider.family<DailyMood?, DateTime>((ref, day) {
+  final db = ref.watch(dbProvider);
+  return db.watchDailyLog(day);
+});
+
+/// Registos diários recentes para o histórico.
+final recentDailyLogsProvider = StreamProvider<List<DailyMood>>((ref) {
+  final db = ref.watch(dbProvider);
+  return db.watchRecentDailyLogs(limit: 30);
+});
+
+/// Assinatura de gravação usada pela página do diário.
+typedef SaveDiary = Future<void> Function({
+  required DateTime day,
+  required int moodScore,
+  required FlowLevel flow,
+  required Set<String> symptoms,
+  required Set<String> alertSigns,
+  int glasses,
+  String? notes,
+});
+
+/// Guarda o registo diário completo (offline, só neste telemóvel).
+final saveDiaryProvider = Provider<SaveDiary>((ref) {
+  final db = ref.watch(dbProvider);
+  return ({
+    required DateTime day,
+    required int moodScore,
+    required FlowLevel flow,
+    required Set<String> symptoms,
+    required Set<String> alertSigns,
+    int glasses = 0,
+    String? notes,
+  }) {
+    return db.upsertDailyLog(
+      day: day,
+      moodScore: moodScore,
+      flow: flow.value,
+      symptomIds: symptoms,
+      alertSignIds: alertSigns,
+      glasses: glasses,
+      notes: notes,
+    );
   };
 });

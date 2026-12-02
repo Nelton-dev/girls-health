@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../app/theme.dart';
 
-/// Shell com bottom nav de 4 tabs (Início, Calendário, Aprender, Perfil).
+/// Shell com bottom nav de 5 tabs (Início, Diário, Calendário, Aprender, Perfil).
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.child});
 
@@ -11,6 +11,7 @@ class AppShell extends StatelessWidget {
 
   static const _tabs = [
     (path: '/inicio', label: 'Início', icon: Icons.home_rounded),
+    (path: '/diario', label: 'Diário', icon: Icons.auto_stories_rounded),
     (path: '/calendario', label: 'Calendário', icon: Icons.calendar_month_rounded),
     (path: '/aprender', label: 'Aprender', icon: Icons.school_rounded),
     (path: '/perfil', label: 'Perfil', icon: Icons.person_rounded),

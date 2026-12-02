@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:girls_health_mobile/cycle/cycle_logic.dart';
 import 'package:girls_health_mobile/data/database.dart';
+import 'package:girls_health_mobile/diary/diary_logic.dart';
 
 void main() {
   late GirlsHealthDb db;
@@ -105,6 +106,112 @@ void main() {
     test('dia sem registo → null (não inventa)', () async {
       final mood = await db.watchMoodFor(DateTime(2020, 1, 1)).first;
       expect(mood, isNull);
+    });
+  });
+
+  group('Registo diário (diário/sintomas)', () {
+    test('guarda fluxo, sintomas, sinais e notas', () async {
+      final day = DateTime(2026, 12, 2);
+      await db.upsertDailyLog(
+        day: day,
+        moodScore: 2,
+        flow: 3,
+        symptomIds: ['cramps', 'fatigue'],
+        alertSignIds: ['fever'],
+        glasses: 4,
+        notes: 'Dia difícil.',
+      );
+
+      final log = await db.dailyLogFor(day);
+      expect(log, isNotNull);
+      expect(log!.flow, 3);
+      expect(log.score, 2);
+      expect(log.glassesOfWater, 4);
+      expect(decodeIds(log.symptomsJson).toSet(), {'cramps', 'fatigue'});
+      expect(decodeIds(log.alertSignsJson), ['fever']);
+      expect(log.notes, 'Dia difícil.');
+      expect(log.updatedAt, isNotNull);
+    });
+
+    test('upsert do mesmo dia substitui o registo', () async {
+      final day = DateTime(2026, 12, 2);
+      await db.upsertDailyLog(
+        day: day,
+        moodScore: 1,
+        flow: 1,
+        symptomIds: ['cramps'],
+        alertSignIds: const [],
+      );
+      await db.upsertDailyLog(
+        day: day,
+        moodScore: 4,
+        flow: 0,
+        symptomIds: const [],
+        alertSignIds: const [],
+      );
+
+      final rows = await db.recentDailyLogs();
+      expect(rows.length, 1);
+      expect(rows.single.score, 4);
+      expect(decodeIds(rows.single.symptomsJson), isEmpty);
+    });
+
+    test('upsertMood do Início preserva fluxo/sintomas/notas', () async {
+      final day = DateTime(2026, 12, 2);
+      await db.upsertDailyLog(
+        day: day,
+        moodScore: 2,
+        flow: 4,
+        symptomIds: ['cramps'],
+        alertSignIds: ['severe_pain'],
+        notes: 'Nota privada',
+      );
+
+      await db.upsertMood(day: day, score: 0, glasses: 7);
+
+      final log = await db.dailyLogFor(day);
+      expect(log!.score, 0);
+      expect(log.glassesOfWater, 7);
+      expect(log.flow, 4);
+      expect(decodeIds(log.symptomsJson), ['cramps']);
+      expect(decodeIds(log.alertSignsJson), ['severe_pain']);
+      expect(log.notes, 'Nota privada');
+    });
+
+    test('histórico ordena do mais recente para o mais antigo', () async {
+      await db.upsertDailyLog(
+          day: DateTime(2026, 12, 1),
+          moodScore: 3,
+          flow: 0,
+          symptomIds: const [],
+          alertSignIds: const []);
+      await db.upsertDailyLog(
+          day: DateTime(2026, 12, 3),
+          moodScore: 3,
+          flow: 0,
+          symptomIds: const [],
+          alertSignIds: const []);
+      await db.upsertDailyLog(
+          day: DateTime(2026, 12, 2),
+          moodScore: 3,
+          flow: 0,
+          symptomIds: const [],
+          alertSignIds: const []);
+
+      final rows = await db.recentDailyLogs(limit: 2);
+      expect(rows.map((r) => r.day), [DateTime(2026, 12, 3), DateTime(2026, 12, 2)]);
+    });
+
+    test('eliminar registo do dia', () async {
+      final day = DateTime(2026, 12, 2);
+      await db.upsertDailyLog(
+          day: day,
+          moodScore: 3,
+          flow: 0,
+          symptomIds: const [],
+          alertSignIds: const []);
+      await db.deleteDailyLog(day);
+      expect(await db.dailyLogFor(day), isNull);
     });
   });
 
