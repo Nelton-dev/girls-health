@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/brand_mark.dart';
 import '../../app/theme.dart';
 import '../../cycle/cycle_logic.dart';
 import '../../data/providers.dart';
@@ -92,7 +93,7 @@ class _Greeting extends ConsumerWidget {
                       color: GColors.ink,
                     ),
                   ),
-                  Text('💗', style: TextStyle(fontSize: 20)),
+                  BrandMark(size: 20),
                 ],
               ),
               const SizedBox(height: 4),

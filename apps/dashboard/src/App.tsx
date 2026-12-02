@@ -19,16 +19,33 @@ const nav = [
   { to: '/instituicoes', label: 'Instituições', short: 'Escolas', icon: Building2 },
 ]
 
-function Brand() {
-  return (
-    <div className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-lg">
-        💗
-      </span>
-      <div>
-        <p className="text-xs font-semibold text-primary-strong">Girls Health</p>
-        <p className="text-sm font-bold text-ink">Dashboard</p>
+function Brand({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
+  if (variant === 'compact') {
+    return (
+      <div className="flex items-center gap-2.5">
+        <img
+          src="/brand/girls-health-app-icon-approved-1024.png"
+          alt="Girls Health"
+          className="h-10 w-10"
+        />
+        <div>
+          <p className="text-xs font-semibold text-primary-strong">Girls Health</p>
+          <p className="text-sm font-bold text-ink">Dashboard</p>
+        </div>
       </div>
+    )
+  }
+
+  return (
+    <div>
+      <img
+        src="/brand/girls-health-logo-approved.png"
+        alt="Girls Health — Cuida de ti. Vive melhor."
+        className="w-[180px] max-w-full"
+      />
+      <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
+        Dashboard institucional
+      </p>
     </div>
   )
 }
@@ -68,7 +85,7 @@ export default function App() {
 
       {/* Header — mobile */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink/5 bg-canvas/90 px-4 py-3 backdrop-blur lg:hidden">
-        <Brand />
+        <Brand variant="compact" />
         {isDemo && (
           <span className="rounded-full bg-accent/40 px-2.5 py-1 text-[10px] font-bold text-ink">
             Demo

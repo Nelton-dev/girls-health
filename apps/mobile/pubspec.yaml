@@ -2,7 +2,7 @@ name: girls_health_mobile
 description: "Girls Health — plataforma de saúde e bem-estar para raparigas (Moçambique)."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.0
@@ -36,6 +36,7 @@ flutter:
   # CMS no dashboard → Supabase, mesmo esquema JSON).
   assets:
     - assets/articles/
+    - assets/brand/
 
   fonts:
     - family: PlusJakartaSans

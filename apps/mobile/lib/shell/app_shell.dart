@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../app/brand_mark.dart';
 import '../app/theme.dart';
 
 /// Shell com bottom nav de 5 tabs (Início, Diário, Calendário, Aprender, Perfil).
@@ -67,16 +68,7 @@ class HomeHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: GColors.primary,
-              shape: BoxShape.circle,
-            ),
-            child: const Text('💗', style: TextStyle(fontSize: 16)),
-          ),
+          const BrandMark(size: 34),
           const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
