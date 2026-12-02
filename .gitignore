@@ -54,3 +54,6 @@ key.properties
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel CLI link (local)
+.vercel/

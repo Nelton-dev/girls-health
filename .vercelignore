@@ -1,0 +1,11 @@
+# O projecto Vercel é apenas o dashboard (Root Directory: apps/dashboard).
+# O resto do monorepo não deve ser enviado no deploy manual a partir da raiz.
+apps/mobile
+docs
+supabase
+scripts
+.git
+node_modules
+**/node_modules
+**/dist
+*.md
