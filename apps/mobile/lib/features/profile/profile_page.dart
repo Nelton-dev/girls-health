@@ -40,7 +40,7 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Modo demonstração — sem conta em nuvem',
+                      'Modo demonstração, sem conta em nuvem',
                       style: TextStyle(
                         fontFamily: 'PlusJakartaSans',
                         fontSize: 12,

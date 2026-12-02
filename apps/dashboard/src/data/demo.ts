@@ -31,7 +31,9 @@ export const topTopics = [
 ]
 
 export const institutions = [
-  { nome: 'Escola Secundária de Nametil', tipo: 'Escola', provincia: 'Maputo', utilizadoras: 412, temas: 'Menstrual, Nutrição' },
+  { nome: 'Escola Secundária de Nametil', tipo: 'Escola', provincia: 'Nampula', utilizadoras: 412, temas: 'Menstrual, Nutrição' },
+  { nome: 'Escola Secundária de Monapo', tipo: 'Escola', provincia: 'Nampula', utilizadoras: 356, temas: 'Menstrual, Higiene' },
+  { nome: 'Escola Secundária de Mogovolas', tipo: 'Escola', provincia: 'Nampula', utilizadoras: 289, temas: 'Nutrição, Anemia' },
   { nome: 'Escola Secundária de Chibuto', tipo: 'Escola', provincia: 'Gaza', utilizadoras: 268, temas: 'Higiene, Anemia' },
   { nome: 'Escola Secundária de Maxixe', tipo: 'Escola', provincia: 'Inhambane', utilizadoras: 190, temas: 'Menstrual, IST' },
   { nome: 'Instituto Politécnico de Namaacha', tipo: 'Instituto', provincia: 'Maputo', utilizadoras: 154, temas: 'Nutrição, Mental' },

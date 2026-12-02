@@ -32,6 +32,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  # Artigos educativos curados (embutidos — fase inicial; futura fonte:
+  # CMS no dashboard → Supabase, mesmo esquema JSON).
+  assets:
+    - assets/articles/
+
   fonts:
     - family: PlusJakartaSans
       fonts:

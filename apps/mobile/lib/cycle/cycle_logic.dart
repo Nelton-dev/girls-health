@@ -269,10 +269,10 @@ List<String> warningFlags({
   // Duração do ciclo conhecida/média fora da faixa adolescente.
   if (state.hasData) {
     if (state.cycleLength < kAdolescentMinCycle) {
-      flags.add('Ciclos de ${state.cycleLength} dias (inferiores a 21) — '
+      flags.add('Ciclos de ${state.cycleLength} dias (inferiores a 21), '
           'sugere-se avaliação de saúde.');
     } else if (state.cycleLength > kAdolescentMaxCycle) {
-      flags.add('Ciclos de ${state.cycleLength} dias (superiores a 45) — '
+      flags.add('Ciclos de ${state.cycleLength} dias (superiores a 45), '
           'sugere-se avaliação, considerando o tempo desde a 1.ª menstruação.');
     }
   }
@@ -281,14 +281,14 @@ List<String> warningFlags({
   final day = state.dayOfCycle;
   if (day != null) {
     if (day >= kAmenorrheaDays) {
-      flags.add('$day dias sem menstruação registada — recomenda-se '
+      flags.add('$day dias sem menstruação registada, recomenda-se '
           'avaliação profissional.');
     } else if (day > kAdolescentMaxCycle) {
-      flags.add('$day dias desde o último início — na adolescência são '
+      flags.add('$day dias desde o último início, na adolescência são '
           'frequentes intervalos de 21 a 45 dias; acima disso, sugere-se '
           'avaliação.');
     } else if (state.isOverdue && state.daysLate >= kLateReferralDays) {
-      flags.add('Atraso de ${state.daysLate} dias face à estimativa — o '
+      flags.add('Atraso de ${state.daysLate} dias face à estimativa, o '
           'atraso pode ter várias causas; se não surgir, procura '
           'aconselhamento profissional.');
     }
@@ -297,19 +297,19 @@ List<String> warningFlags({
   // Irregularidade: variação > 7 dias entre ciclos.
   final variation = cycleVariation(recentCycleLengths);
   if (variation > kIrregularVariationDays) {
-    flags.add('Os teus ciclos variaram $variation dias — podem ser irregulares '
+    flags.add('Os teus ciclos variaram $variation dias, podem ser irregulares '
         '(frequente na adolescência) e a janela fértil é menos previsível. '
         'Acompanhamento de saúde ajuda.');
   }
 
   // Sangramento prolongado.
   if (heavyBleedingDays != null && heavyBleedingDays > kMaxBleedingDays) {
-    flags.add('Menstruação com mais de $kMaxBleedingDays dias — recomenda-se '
+    flags.add('Menstruação com mais de $kMaxBleedingDays dias, recomenda-se '
         'avaliação profissional.');
   }
 
   if (severePain) {
-    flags.add('Dor intensa — procura aconselhamento profissional.');
+    flags.add('Dor intensa, procura aconselhamento profissional.');
   }
 
   return flags;

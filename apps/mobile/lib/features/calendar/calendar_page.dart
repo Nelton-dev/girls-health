@@ -206,7 +206,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Estimativas baseadas nos teus registos — não são diagnóstico '
+                      'Estimativas baseadas nos teus registos, não são diagnóstico '
                       'nem método contraceptivo. Consulta um profissional de saúde '
                       'para aconselhamento.',
                       style: TextStyle(

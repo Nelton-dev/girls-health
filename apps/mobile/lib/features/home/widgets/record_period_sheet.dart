@@ -77,7 +77,7 @@ class _RecordPeriodSheetState extends ConsumerState<_RecordPeriodSheet> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Só o essencial — as estimativas afinam com os teus registos.',
+            'Só o essencial, as estimativas afinam com os teus registos.',
             style: TextStyle(
               fontFamily: 'PlusJakartaSans',
               fontSize: 13,
@@ -135,7 +135,7 @@ class _RecordPeriodSheetState extends ConsumerState<_RecordPeriodSheet> {
           const SizedBox(height: 4),
           Text(
             _cycleKnown
-                ? 'Podes alterar quando quiseres — com registos suficientes '
+                ? 'Podes alterar quando quiseres, com registos suficientes '
                       'o app usa a tua média real.'
                 : 'Sem problema: começamos com 28 dias e ajustamos '
                       'automaticamente com os próximos registos.',
@@ -172,7 +172,7 @@ class _RecordPeriodSheetState extends ConsumerState<_RecordPeriodSheet> {
           const SizedBox(height: 12),
           // Disclaimer ADR-008
           Text(
-            'As previsões são estimativas estatísticas dos teus registos — '
+            'As previsões são estimativas estatísticas dos teus registos, '
             'não são diagnóstico nem método contraceptivo.',
             textAlign: TextAlign.center,
             style: TextStyle(

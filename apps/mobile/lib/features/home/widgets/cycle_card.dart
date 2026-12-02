@@ -265,7 +265,7 @@ class _WarningsBanner extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 4, left: 24),
               child: Text(
-                '+$extra aviso(s) — falha com um profissional de saúde.',
+                '+$extra aviso(s), falha com um profissional de saúde.',
                 style: TextStyle(
                   fontFamily: 'PlusJakartaSans',
                   fontSize: 11,

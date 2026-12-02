@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "source": "embedded",
+  "articles": [
+    {
+      "id": "o-que-e-a-menstruacao",
+      "title": "O que é a menstruação",
+      "category": "Saúde menstrual",
+      "summary": "O sangramento mensal é um sinal de que o teu corpo está a crescer. Entende o que acontece — e porque os primeiros anos são irregulares.",
+      "readingMinutes": 4,
+      "sections": [
+        {
+          "heading": "O que é a menstruação",
+          "paragraphs": [
+            "A menstruação é o sangramento que acontece aproximadamente uma vez por mês, quando o útero elimina o revestimento que preparou. É um processo natural — não é doença, nem sujeira, nem motivo de vergonha.",
+            "O primeiro sangramento chama-se menarca e costuma aparecer entre os 10 e os 16 anos. Não existe uma data certa: cada corpo tem o seu tempo, e comparar-te com as outras raparigas só gera ansiedade."
+          ]
+        },
+        {
+          "heading": "O ciclo, passo a passo",
+          "paragraphs": [
+            "O ciclo conta-se do primeiro dia de uma menstruação até ao primeiro dia da seguinte. Ao longo do mês, um óvulo amadurece num dos ovários (é a ovulação) e o útero prepara-se. Se não houver gravidez, o revestimento é eliminado e o ciclo recomeça.",
+            "Nas primeiras, o ciclo pode durar entre 21 e 45 dias e mudar de mês para mês. Na adolescência, a irregularidade é frequente porque o sistema hormonal ainda está a amadurecer."
+          ]
+        },
+        {
+          "heading": "O que é normal",
+          "paragraphs": [
+            "O sangramento costuma durar de 3 a 7 dias. Cólicas ligeiras nos primeiros dias são comuns e aliviam com calor, movimento suave e descanso.",
+            "Com o tempo, o padrão tende a estabilizar. Anotar o primeiro dia de cada menstruação ajuda-te a conhecer o teu corpo — e é exatamente isso que o Girls Health usa para gerar as estimativas."
+          ]
+        }
+      ],
+      "tips": [
+        "Anota o primeiro dia de cada menstruação — é a base do teu histórico.",
+        "Se o sangramento durar mais de 7 dias ou a dor te impedir de estudar, procura o centro de saúde."
+      ],
+      "sources": [
+        "OMS — Menstrual health",
+        "NHS — Periods",
+        "AAP — Guidance on puberty"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "porque-as-previsoes-sao-estimativas",
+      "title": "Porque as previsões são estimativas",
+      "category": "Saúde menstrual",
+      "summary": "Nenhuma aplicação consegue prever o dia exato da ovulação. Explicamos o que a ciência sabe — e o que as estimativas do Girls Health não são.",
+      "readingMinutes": 4,
+      "sections": [
+        {
+          "heading": "O que a ciência sabe",
+          "paragraphs": [
+            "A fase entre a ovulação e a menstruação seguinte — a fase lútea — costuma ser relativamente estável, perto de 14 dias na maioria das pessoas. Já o dia da ovulação em si varia de pessoa para pessoa e de mês para mês.",
+            "Por isso, a maioria das aplicações estima a ovulação subtraindo cerca de 14 dias à data prevista da próxima menstruação. Com vários registos, a média dos últimos ciclos torna a estimativa mais ajustada ao teu padrão."
+          ]
+        },
+        {
+          "heading": "Porque tudo muda",
+          "paragraphs": [
+            "Stress, sono, viagens, exercício intenso e doenças podem adiar ou antecipar a ovulação. Mesmo pessoas com ciclos aparentemente regulares têm meses diferentes.",
+            "As datas mostradas no Girls Health são calculadas a partir dos teus registos locais. Sem registos, não há previsões — a app não inventa datas."
+          ]
+        },
+        {
+          "heading": "O que as estimativas NÃO são",
+          "paragraphs": [
+            "Não são diagnóstico: nunca confirmam nem excluem qualquer condição de saúde.",
+            "Não são método contracetivo: não servem para planear nem para evitar uma gravidez, porque a ovulação pode acontecer fora da janela estimada. Se precisas de aconselhamento sobre contraceção, fala com um profissional de saúde.",
+            "Nenhuma estimativa substitui o teu corpo: se sentires algo diferente, dá prioridade ao que sentes e procura aconselhamento."
+          ]
+        }
+      ],
+      "tips": [
+        "Confirma sempre o dia previsto com a palavra 'estimada' — se um texto disser 'certo', desconfia.",
+        "Os registos reais valem mais do que qualquer algoritmo: regista sempre que possível."
+      ],
+      "sources": [
+        "NHS — Ovulation and fertility awareness",
+        "ACOG — Menstruation in girls and adolescents"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "sinais-de-alerta",
+      "title": "Sinais de alerta: quando procurar ajuda",
+      "category": "Saúde menstrual",
+      "summary": "Sinais que não são diagnóstico, mas que merecem a opinião de um profissional de saúde. Guarda esta lista.",
+      "readingMinutes": 3,
+      "sections": [
+        {
+          "heading": "Sinais que merecem avaliação",
+          "paragraphs": [
+            "Estes sinais não significam que algo está errado — só querem dizer que vale a pena uma verificação profissional:",
+            "• Sangramento com mais de 7 dias; • Ciclos com menos de 21 ou mais de 45 dias; • 90 dias sem menstruação; • Encharcar absorvente com menos de 1 hora; • Dor intensa que não melhora com descanso ou calor e te impede de estudar ou dormir."
+          ]
+        },
+        {
+          "heading": "O que fazer",
+          "paragraphs": [
+            "Podes começar pela enfermaria da escola, pelo centro de saúde ou falando com um adulto de confiança. Leva, se possível, as datas que anotaste — ajudam muito a consulta.",
+            "Se o sangramento for muito intenso com tontura, palpitações ou desmaios, procura atendimento com urgência."
+          ]
+        }
+      ],
+      "tips": [
+        "Anota quando começou, quanto durou e a intensidade — é informação que o profissional precisa.",
+        "Atrasos têm muitas causas possíveis (stress, doença, exercício intenso). Não entres em pânico: procura aconselhamento."
+      ],
+      "sources": [
+        "AAP — Adolescent menstrual health",
+        "NHS — When to seek medical advice for periods"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "higiene-menstrual-segura",
+      "title": "Higiene menstrual segura",
+      "category": "Higiene íntima",
+      "summary": "Trocar, lavar e escolher bem os produtos — hábitos simples que prevêm irritações e infecções.",
+      "readingMinutes": 3,
+      "sections": [
+        {
+          "heading": "Trocar com frequência",
+          "paragraphs": [
+            "Troca absorventes de cada 3 a 4 horas, mesmo quando o fluxo é ligeiro. No fluxo intenso, troca sempre que notares que encharcou.",
+            "Se usares tampão, nunca o deixes mais de 8 horas seguidas (inclusive à noite) e introduz sempre com as mãos limpas. Em caso de dúvida sobre sintomas com um tampão esquecido, procura saúde."
+          ]
+        },
+        {
+          "heading": "Lavar bem, sem exageros",
+          "paragraphs": [
+            "Banho diário com água e sabão neutro por fora. Seca bem a zona com uma toalha limpa e usa roupa interior de algodão.",
+            "Não uses duches internos nem perfumes na zona íntima: alteram a flora natural e aumentam o risco de irritações e infecções."
+          ]
+        },
+        {
+          "heading": "O que é normal (e o que não é)",
+          "paragraphs": [
+            "Durante o ciclo pode haver alterações no corrimento — normalmente claro ou branco e sem cheiro forte.",
+            "Cheiro forte, comichão, ardor ou corrimento de cor diferente durante vários dias merecem avaliação no centro de saúde."
+          ]
+        }
+      ],
+      "tips": [
+        "Leva sempre um absorvente extra na mochila — e guarda em saco limpo e fechado.",
+        "Guardar absorventes em local seco e limpo, longe da humidade do wc."
+      ],
+      "sources": [
+        "WHO — Menstrual hygiene management",
+        "UNICEF — Guidance on menstrual hygiene"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "ferro-e-anemia",
+      "title": "Ferro, alimentação e anemia",
+      "category": "Anemia",
+      "summary": "Perder sangue todos os meses significa repor o ferro. O que colocar no prato e quando avaliar.",
+      "readingMinutes": 4,
+      "sections": [
+        {
+          "heading": "Porque o ferro importa",
+          "paragraphs": [
+            "O ferro ajuda o sangue a transportar oxigénio pelo corpo. Com pouco ferro (anemia), podes sentir cansaço, tonturas, palidez e falta de ar ao fazer esforço.",
+            "A menstruação é uma das causas mais comuns de perda de ferro nas adolescentes — sobretudo quando o sangramento é intenso ou dura muitos dias."
+          ]
+        },
+        {
+          "heading": "No prato",
+          "paragraphs": [
+            "Alimentos ricos em ferro: carnes, aves, peixe, feijão e outras leguminosas, folhas verdes escuras e fruta seca.",
+            "Combinar com fontes de vitamina C (laranja, tomate, manga) ajuda o corpo a absorver o ferro. Já o chá e o café tomados junto às refeições podem reduzir a absorção — separa-os um pouco."
+          ]
+        },
+        {
+          "heading": "Quando avaliar",
+          "paragraphs": [
+            "Se tiveres sangramento intenso ou prolongado e cansaço persistente, pede uma avaliação — uma análise simples ao sangue mostra se há anemia.",
+            "Não tomes suplementos de ferro por conta própria: em excesso faz mal. A suplementação só deve começar com orientação profissional."
+          ]
+        }
+      ],
+      "tips": [
+        "Feijão + arroz + laranja: combinação simples e eficaz no dia a dia.",
+        "Tonturas frequentes ou cansaço que não passa = marca consulta."
+      ],
+      "sources": [
+        "WHO — Anaemia in women and adolescents",
+        "NHS — Iron deficiency anaemia"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "puberdade-o-que-esperar",
+      "title": "Puberdade: o que esperar",
+      "category": "Puberdade",
+      "summary": "Mamas, crescimento, pele, odor, pelos — as mudanças chegam a ritmos diferentes e todas são normais.",
+      "readingMinutes": 4,
+      "sections": [
+        {
+          "heading": "As mudanças normais",
+          "paragraphs": [
+            "Na puberdade o corpo cresce depressa: as mamas começam a desenvolver-se, crescem pelos púbicos e nas axilas, a pele fica mais oleosa, pode aparecer acne e o odor corporal muda.",
+            "Também há crescimento de altura (o chamado estirão), alterações no humor e, nas raparigas, o primeiro sangramento."
+          ]
+        },
+        {
+          "heading": "Não há ordem fixa",
+          "paragraphs": [
+            "Cada pessoa atravessa as mudanças numa ordem e num tempo diferentes. O primeiro sangramento costuma chegar 1 a 2 anos depois de as mamas começarem a crescer.",
+            "Nos primeiros anos, ciclos de 21 a 45 dias e meses 'a menos' são comuns. Se passarem 90 dias sem menstruação, procura avaliação."
+          ]
+        },
+        {
+          "heading": "Cuidar de ti durante o processo",
+          "paragraphs": [
+            "Sono suficiente, alimentação variada e movimento ajudam o corpo a acompanhar as mudanças.",
+            "Dúvidas ou vergonha são normais — falar com um adulto de confiança (familiar, enfermaria da escola, profissional de saúde) resolve muito mais do que pesquisar sozinha."
+          ]
+        }
+      ],
+      "tips": [
+        "Lavar a cara duas vezes ao dia ajuda na acne — sem esforcer.",
+        "Perguntar não é embaraçoso: é cuidar de ti."
+      ],
+      "sources": [
+        "AAP — When puberty starts",
+        "NHS — Puberty"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "humor-e-ciclo",
+      "title": "Humor, emoções e o teu ciclo",
+      "category": "Saúde mental",
+      "summary": "Oscilações de humor antes da menstruação são comuns. Como as gerir — e quando é hora de pedir ajuda.",
+      "readingMinutes": 3,
+      "sections": [
+        {
+          "heading": "O que acontece",
+          "paragraphs": [
+            "Nas semanas ou dias antes da menstruação, muitas pessoas notam irritabilidade, tristeza, ansiedade, choro fácil ou cansaço. É comum e tem explicação hormonal — não estás 'maluca' nem 'exagerada'.",
+            "Durante a menstruação, cólicas e desconforto podem também pesar no humor."
+          ]
+        },
+        {
+          "heading": "Cuidar de ti",
+          "paragraphs": [
+            "Sono regular, comer bem, movimento suave e tempo ao ar livre ajudam. Anotar o humor ao longo do mês mostra-te padrões e dá-te previsibilidade.",
+            "Falar com alguém de confiança sobre o que sentes alivia mais do que parece."
+          ]
+        },
+        {
+          "heading": "Quando pedir ajuda",
+          "paragraphs": [
+            "Procura apoio profissional se os sintomas forem muito fortes, durarem mais de duas semanas ou prejudicarem a escola, as amizades ou o sono.",
+            "Se em algum momento pensares em fazer-te mal, fala imediatamente com um adulto de confiança ou procura ajuda — não fiques só com isso."
+          ]
+        }
+      ],
+      "tips": [
+        "Tenta identificar em que dias do ciclo te sentes melhor — e agenda coisas boas aí.",
+        "Menstruar não explica tudo: se algo te preocupa, merece atenção própria."
+      ],
+      "sources": [
+        "NHS — PMS and mood changes",
+        "WHO — Adolescent mental health"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    },
+    {
+      "id": "direitos-das-meninas",
+      "title": "Direitos das meninas na escola",
+      "category": "Direitos das meninas",
+      "summary": "Saúde menstrual não pode tirar-te aulas nem a dignidade. O que podes exigir — e a quem pedir.",
+      "readingMinutes": 3,
+      "sections": [
+        {
+          "heading": "Saúde é um direito",
+          "paragraphs": [
+            "Nenhuma rapariga deveria perder aulas por falta de absorventes, por dor ou por vergonha. Acessos a higiene menstrual, água e instalações adequadas são parte da educação que te é devida.",
+            "Se a tua escola não tem condições, fala com a professora, a direção ou a enfermaria — pedir apoio é um direito, não um favor."
+          ]
+        },
+        {
+          "heading": "Sem vergonha",
+          "paragraphs": [
+            "Menstruar é biologia, não sujeira. Ninguém deve ser ridicularizado por sangrar, por precisar de trocar ou por pedir pausa com dor.",
+            "Provocação ou bullying por menstruação deve ser denunciado a um adulto de confiança — a escola tem responsabilidade em agir."
+          ]
+        },
+        {
+          "heading": "Onde pedir ajuda",
+          "paragraphs": [
+            "Familiares, professoras, enfermaria escolar e profissionais de saúde são pontos de apoio. Para dúvidas de saúde, o centro de saúde é o sítio certo.",
+            "Guardar o teu histórico de menstruações (como fazes no Girls Health) ajuda-te a falar com dados concretos na consulta."
+          ]
+        }
+      ],
+      "tips": [
+        "Traz sempre um absorvente extra — e ajuda a colega que não tem.",
+        "Dor que te impede de assistir a aulas merece atenção: não é 'frescura'."
+      ],
+      "sources": [
+        "UNESCO — Puberty education and menstrual hygiene management",
+        "UNICEF — Menstrual hygiene and girls' education"
+      ],
+      "review_status": "revisto",
+      "reviewed_by": "Equipa Girls Health"
+    }
+  ]
+}
