@@ -256,4 +256,14 @@ class GirlsHealthDb extends _$GirlsHealthDb {
       (select(appSettings)..where((t) => t.settingKey.equals(key)))
           .watchSingleOrNull()
           .map((row) => row?.settingValue);
+
+  /// Lê várias definições numa só consulta (perfil local — ADR-005).
+  Stream<Map<String, String>> watchSettings(Iterable<String> keys) {
+    final wanted = keys.toList(growable: false);
+    return (select(appSettings)..where((t) => t.settingKey.isIn(wanted)))
+        .watch()
+        .map((rows) => {
+              for (final row in rows) row.settingKey: row.settingValue,
+            });
+  }
 }

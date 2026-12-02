@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/router.dart';
+import 'app/splash_screen.dart';
 import 'app/theme.dart';
 
 Future<void> main() async {
@@ -23,6 +24,9 @@ class GirlsHealthApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       routerConfig: router,
+      // Splash com a logo completa aprovada (branco puro) por cima da app.
+      builder: (context, child) =>
+          SplashGate(child: child ?? const SizedBox.shrink()),
       // pt_BR para o DatePicker/seletores (delegates da própria
       // material_ui — não confundir com flutter_localizations).
       locale: const Locale('pt', 'BR'),
