@@ -1,13 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import '../../onboarding/profile_provider.dart';
 import '../../shell/app_shell.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final name = ref.watch(displayNameProvider).valueOrNull ?? '';
+
     return Column(
       children: [
         const HomeHeader(title: 'Perfil'),
@@ -30,9 +34,9 @@ class ProfilePage extends StatelessWidget {
                           size: 42, color: Colors.white),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Ana',
-                      style: TextStyle(
+                    Text(
+                      name.isEmpty ? 'O meu perfil' : name,
+                      style: const TextStyle(
                         fontFamily: 'PlusJakartaSans',
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -40,7 +44,7 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Modo demonstração, sem conta em nuvem',
+                      'Modo demonstração sem conta em nuvem',
                       style: TextStyle(
                         fontFamily: 'PlusJakartaSans',
                         fontSize: 12,

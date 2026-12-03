@@ -5,6 +5,8 @@ import '../../app/brand_mark.dart';
 import '../../app/theme.dart';
 import '../../cycle/cycle_logic.dart';
 import '../../data/providers.dart';
+import '../../onboarding/onboarding_logic.dart';
+import '../../onboarding/profile_provider.dart';
 import '../../shell/app_shell.dart';
 import 'widgets/cycle_card.dart';
 import 'widgets/quick_actions.dart';
@@ -75,17 +77,18 @@ class _Greeting extends ConsumerWidget {
     final state = ref.watch(cycleStateProvider);
     final phaseText =
         state.hasData ? phaseLabel(state.phase) : 'A tua saúde em dia';
+    final name = ref.watch(displayNameProvider).valueOrNull ?? '';
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 children: [
                   Text(
-                    'Olá, Ana! ',
-                    style: TextStyle(
+                    greetingFor(name),
+                    style: const TextStyle(
                       fontFamily: 'PlusJakartaSans',
                       fontSize: 26,
                       fontWeight: FontWeight.w700,
@@ -93,7 +96,7 @@ class _Greeting extends ConsumerWidget {
                       color: GColors.ink,
                     ),
                   ),
-                  BrandMark(size: 20),
+                  const BrandMark(size: 20),
                 ],
               ),
               const SizedBox(height: 4),

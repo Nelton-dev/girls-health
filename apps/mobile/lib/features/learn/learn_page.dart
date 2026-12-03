@@ -141,8 +141,8 @@ class _LearnPageState extends ConsumerState<LearnPage> {
                     boxShadow: whisperShadow,
                   ),
                   child: const Text(
-                    'Ainda não há artigos nesta categoria — conteúdo em '
-                    'preparação, revisto antes de publicar (ADR-008).',
+                    'Ainda não há artigos nesta categoria. Conteúdo em '
+                    'preparação, revisto antes de publicar.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: 'PlusJakartaSans',
@@ -171,7 +171,7 @@ class _LearnPageState extends ConsumerState<LearnPage> {
                     Expanded(
                       child: Text(
                         'Todo o conteúdo é revisto por profissionais de '
-                        'saúde antes de ser publicado (ADR-008).',
+                        'saúde antes de ser publicado.',
                         style: TextStyle(
                           fontFamily: 'PlusJakartaSans',
                           fontSize: 11,

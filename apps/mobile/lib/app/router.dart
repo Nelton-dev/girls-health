@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../features/calendar/calendar_page.dart';
 import '../features/diary/diary_page.dart';
@@ -8,30 +9,42 @@ import '../features/home/home_page.dart';
 import '../features/learn/article_detail_page.dart';
 import '../features/learn/learn_page.dart';
 import '../features/profile/profile_page.dart';
+import '../onboarding/onboarding_logic.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../shell/app_shell.dart';
 
 Future<bool> _onboardingCompleted() async {
   final prefs = await SharedPreferences.getInstance();
-  return prefs.getBool('onboarding_completed') ?? false;
+  final completed = prefs.getBool(ProfileKeys.onboardingCompleted) ?? false;
+  final hasName = prefs.getString(ProfileKeys.displayName)?.isNotEmpty ?? false;
+  final hasYear = prefs.getInt(ProfileKeys.birthYear) != null;
+  final result = completed && hasName && hasYear;
+  return result;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/inicio',
+    initialLocation: '/splash',
     redirect: (context, state) async {
       final completed = await _onboardingCompleted();
-      final goingToOnboarding = state.matchedLocation == '/onboarding';
+      final onOnboarding = state.matchedLocation == '/onboarding';
+      final onSplash = state.matchedLocation == '/splash';
 
-      if (!completed && !goingToOnboarding) {
+      if (!completed && !onOnboarding) {
         return '/onboarding';
       }
-      if (completed && goingToOnboarding) {
+      if (completed && (onOnboarding || onSplash)) {
         return '/inicio';
       }
       return null;
     },
     routes: [
+      // Splash — rota inicial para permitir redirect de onboarding antes do shell.
+      GoRoute(
+        path: '/splash',
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: SizedBox.shrink()),
+      ),
       // Página cheia (fora do shell) — detalhe de artigo com voltar.
       GoRoute(
         path: '/aprender/artigo/:id',
