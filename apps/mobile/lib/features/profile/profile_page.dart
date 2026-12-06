@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme.dart';
 import '../../onboarding/profile_provider.dart';
 import '../../shell/app_shell.dart';
+import '../../update/update_service.dart';
 
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
@@ -55,6 +56,17 @@ class ProfilePage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              _Section(
+                title: 'Aplicação',
+                items: [
+                  _Item(
+                    icon: Icons.system_update_alt_rounded,
+                    label: 'Procurar atualizações',
+                    onTap: () => UpdateService.checkManually(context),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
               _Section(
                 title: 'Os meus dados',
                 items: [

@@ -51,6 +51,24 @@ flutter build apk --release --split-per-abi   # entrega/demo (~19 MB por ABI)
 Saída: `build/app/outputs/flutter-apk/app-<abi>-release.apk`
 (arm64-v8a é o do Samsung A16).
 
+## Atualizações dentro da app
+
+A app consulta a release mais recente em
+`Nelton-dev/girls-health-releases` (repositório público só com APKs) e, se
+houver versão nova, descarrega o APK da ABI do telemóvel, valida o SHA-256 e
+abre o instalador Android.
+
+Para publicar uma versão:
+
+1. Subir `version:` em `apps/mobile/pubspec.yaml` (ex.: `1.0.4+5`).
+2. Publicar a release (build + checksums + upload):
+   `./scripts/publish-release.sh "1.0.4+5" "Notas da versão"`
+3. Manter a mesma keystore — o Android só aceita a atualização com a mesma
+   assinatura e um `versionCode` maior.
+
+A verificação automática corre uma vez por dia após o arranque; o Perfil tem
+também “Procurar atualizações”.
+
 ## Troubleshooting
 
 - **`flutter test` falha com `Failed to load dynamic library 'libsqlite3.so'`**

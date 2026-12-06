@@ -5,12 +5,14 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'app/router.dart';
 import 'app/splash_screen.dart';
 import 'app/theme.dart';
+import 'update/update_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Datas em pt_BR (calendário, meses, DatePicker) — antes do 1º DateFormat.
   await initializeDateFormatting('pt_BR');
   runApp(const ProviderScope(child: GirlsHealthApp()));
+  UpdateService.scheduleAutoCheck();
 }
 
 class GirlsHealthApp extends ConsumerWidget {

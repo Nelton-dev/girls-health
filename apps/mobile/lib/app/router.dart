@@ -12,6 +12,7 @@ import '../features/profile/profile_page.dart';
 import '../onboarding/onboarding_logic.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../shell/app_shell.dart';
+import 'navigator.dart';
 
 Future<bool> _onboardingCompleted() async {
   final prefs = await SharedPreferences.getInstance();
@@ -24,6 +25,7 @@ Future<bool> _onboardingCompleted() async {
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/splash',
     redirect: (context, state) async {
       final completed = await _onboardingCompleted();

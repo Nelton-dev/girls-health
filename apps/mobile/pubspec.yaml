@@ -2,7 +2,7 @@ name: girls_health_mobile
 description: "Girls Health — plataforma de saúde e bem-estar para raparigas (Moçambique)."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.3+4
 
 environment:
   sdk: ^3.14.0
@@ -22,6 +22,7 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.1
   shared_preferences: ^2.3.2
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:
